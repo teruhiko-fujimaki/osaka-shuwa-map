@@ -1,0 +1,28 @@
+{
+  "name": "osaka-hearing-accessibility-map",
+  "version": "2.4.0",
+  "description": "大阪府内 聴覚障害者対応施設マップ",
+  "main": "index.js",
+  
+  "keywords": [
+    "accessibility",
+    "hearing-disability",
+    "map",
+    "osaka"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "csv-parse": "^5.5.3",
+    "firebase-admin": "^11.14.1",
+    "http-server": "^14.1.1"
+  },
+  "scripts": {
+    "build": "node scripts/etl.js",
+    "start": "npx http-server . -p 8080 -c-1",
+    "dev": "npx http-server . -p 8080 -c-1",
+    "push:firestore": "node scripts/push-to-firestore.js"
+  }
+}
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大阪府内 聴覚障害者対応施設マップ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ログイン画面 -->
+  <div id="login-screen" class="screen active">
+    <div class="login-container">
+      <h1>大阪府内 聴覚障害者対応施設マップ</h1>
+      <p class="subtitle">施設のバリアフリー情報を検索</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">ユーザー名（任意）</label>
+          <input type="text" id="username" placeholder="ユーザー名を入力" autocomplete="username">
+        </div>
+        <button type="submit" class="btn btn-primary">地図を表示</button>
+      </form>
+      <p class="note">※簡易認証のため、ユーザー名は任意です</p>
+    </div>
+  </div>
+
+  <!-- 地図メイン画面 -->
+  <div id="main-screen" class="screen">
+    <!-- ヘッダー -->
+    <header class="header">
+      <h1>大阪府内 聴覚障害者対応施設マップ</h1>
+      <div class="header-controls">
+        <label class="toggle-switch">
+          <input type="checkbox" id="sign-language-font-toggle">
+          <span class="toggle-label">指文字フォント</span>
+        </label>
+        <!-- Firebase admin controls (optional) -->
+        <button id="firebase-login-btn" class="btn btn-secondary">管理者ログイン</button>
+        <label class="toggle-switch" title="編集モード（編集はFirebaseを有効化していて、認証済みの管理者のみ）">
+          <input type="checkbox" id="edit-mode-toggle" disabled>
+          <span class="toggle-label">編集モード</span>
+        </label>
+        <button id="logout-btn" class="btn btn-secondary">ログアウト</button>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <!-- サイドバー -->
+      <aside class="sidebar">
+        <!-- 検索フォーム -->
+        <div class="search-section">
+          <h2>検索</h2>
+          <input type="text" id="keyword-search" placeholder="施設名・住所で検索" class="search-input">
+        </div>
+
+        <!-- フィルタ -->
+        <div class="filter-section">
+          <h2>バリアフリー条件</h2>
+          <div class="filter-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-sign-language" class="filter-checkbox" data-filter="has_sign_language">
+              <span class="checkbox-icon">👋</span>
+              <span>手話対応あり</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-written-comm" class="filter-checkbox" data-filter="has_written_comm">
+              <span class="checkbox-icon">✍️</span>
+              <span>筆談対応あり</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-hearing-loop" class="filter-checkbox" data-filter="has_hearing_loop">
+              <span class="checkbox-icon">🔊</span>
+              <span>聴覚ループあり</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-fax" class="filter-checkbox" data-filter="has_facsimile">
+              <span class="checkbox-icon">📠</span>
+              <span>FAX問い合わせ可</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-email" class="filter-checkbox" data-filter="has_email">
+              <span class="checkbox-icon">📧</span>
+              <span>メール/Web問い合わせ可</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- タブ -->
+        <div class="tab-section">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="all">すべて</button>
+            <button class="tab-btn" data-tab="favorites">お気に入り</button>
+            <button class="tab-btn" data-tab="reviewed">評価済み</button>
+          </div>
+        </div>
+
+        <!-- 結果リスト -->
+        <div class="results-section">
+          <h2>検索結果 <span id="result-count">0</span>件</h2>
+          <div id="facility-list" class="facility-list">
+            <!-- 施設リストがここに動的に追加されます -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- メインマップ -->
+      <main class="map-container">
+        <div id="map" class="map"></div>
+      </main>
+    </div>
+
+    <!-- 施設詳細ポップアップ（オーバーレイ） -->
+    <div id="facility-popup" class="popup-overlay">
+      <div class="popup-content">
+        <button class="popup-close" id="popup-close">&times;</button>
+        <div id="popup-body">
+          <!-- ポップアップ内容がここに動的に追加されます -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <!-- Firebase (optional) -->
+  <script src="js/firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script>
+    // Google Maps API読み込み
+    function loadGoogleMaps() {
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&callback=initGoogleMap`;
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+    loadGoogleMaps();
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
